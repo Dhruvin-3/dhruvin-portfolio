@@ -73,7 +73,12 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SiteShell>{children}</SiteShell>
-          <Toaster richColors position="bottom-right" />
+          <Toaster
+            richColors
+            position="top-right"
+            offset={{ top: 76, right: 20 }}
+            mobileOffset={{ top: 72, right: 16 }}
+          />
         </ThemeProvider>
       </body>
     </html>
