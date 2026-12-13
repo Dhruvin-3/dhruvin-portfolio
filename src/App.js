@@ -15,10 +15,10 @@ function App() {
     <div className="App">
       <Navbar />
       <Hero />
-      <About />
+      <Projects />
       <Skills />
       <Experience />
-      <Projects />
+      <About />
       <Contact />
       <Footer />
       <Toaster />

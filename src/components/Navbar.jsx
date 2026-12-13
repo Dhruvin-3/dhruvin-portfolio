@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Moon, Sun } from 'lucide-react';
-import { Button } from './ui/button';
+import BrandLogo from './BrandLogo';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,61 +32,66 @@ const Navbar = () => {
   };
 
   const navLinks = [
-    { name: 'About', id: 'about' },
+    { name: 'Work', id: 'projects' },
     { name: 'Skills', id: 'skills' },
     { name: 'Experience', id: 'experience' },
-    { name: 'Projects', id: 'projects' },
+    { name: 'About', id: 'about' },
     { name: 'Contact', id: 'contact' }
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled ? 'bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md shadow-sm' : 'bg-transparent'
-    }`}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <button 
+    <nav
+      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-border/80 bg-background/80 shadow-card backdrop-blur-md dark:bg-background/75'
+          : 'bg-transparent'
+      }`}
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          <button
+            type="button"
             onClick={() => scrollToSection('hero')}
-            className="text-xl font-bold text-neutral-900 dark:text-white hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+            className="transition-opacity hover:opacity-90"
+            aria-label="Home"
           >
-            DM
+            <BrandLogo size="default" />
           </button>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <button
                 key={link.id}
+                type="button"
                 onClick={() => scrollToSection(link.id)}
-                className="text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                className="text-sm font-semibold text-muted-foreground transition-colors hover:text-brand"
               >
                 {link.name}
               </button>
             ))}
-            
-            {/* Theme Toggle */}
             <button
+              type="button"
               onClick={() => setIsDark(!isDark)}
-              className="p-2 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="rounded-xl border border-border p-2 text-muted-foreground transition-colors hover:border-brand hover:text-brand"
               aria-label="Toggle theme"
             >
               {isDark ? <Sun size={20} /> : <Moon size={20} />}
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center space-x-4 md:hidden">
+          <div className="flex items-center gap-2 md:hidden">
             <button
+              type="button"
               onClick={() => setIsDark(!isDark)}
-              className="p-2 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="rounded-xl border border-border p-2 text-muted-foreground"
               aria-label="Toggle theme"
             >
               {isDark ? <Sun size={20} /> : <Moon size={20} />}
             </button>
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+              className="rounded-xl border border-border p-2 text-muted-foreground"
               aria-label="Toggle menu"
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -94,14 +99,14 @@ const Navbar = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden py-4 border-t border-neutral-200 dark:border-neutral-800">
+          <div className="border-t border-border py-4 md:hidden">
             {navLinks.map((link) => (
               <button
                 key={link.id}
+                type="button"
                 onClick={() => scrollToSection(link.id)}
-                className="block w-full text-left px-4 py-3 text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+                className="block w-full rounded-lg px-4 py-3 text-left text-sm font-semibold text-foreground transition-colors hover:bg-muted"
               >
                 {link.name}
               </button>

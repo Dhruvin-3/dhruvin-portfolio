@@ -14,7 +14,9 @@ export const personalInfo = {
   linkedin: "https://in.linkedin.com/in/dhruvin-mehta-1b37a2221",
   resumeUrl: "/Resume_DhruvinMehta.pdf", // Place your resume in public folder
   available: true,
-  bio: "Passionate Web Developer with 2+ years of experience building scalable web applications and e-commerce solutions. Specialized in frontend development with expertise in React, Next.js, and modern web technologies. Proven track record of delivering high-quality projects for diverse clients, from custom web applications to e-commerce platforms on Shopify, WordPress, Magento, and BigCommerce."
+  bio: "Passionate Web Developer with 2+ years of experience building scalable web applications and e-commerce solutions. Specialized in frontend development with expertise in React, Next.js, and modern web technologies. Proven track record of delivering high-quality projects for diverse clients, from custom web applications to e-commerce platforms on Shopify, WordPress, Magento, and BigCommerce.",
+  initials: "DM",
+  profileImage: "/images/profile.jpg"
 };
 
 export const skills = {
@@ -49,13 +51,15 @@ export const experience = [
     id: 1,
     role: "Web Developer",
     company: "Evolution Infosystem",
-    period: "April 2025 - Present",
+    companyInitials: "EI",
+    logoUrl: "",
+    period: "Apr 2025 – Present",
     location: "Rajkot, Gujarat, India",
-    description: "Currently working on developing modern web applications and e-commerce solutions.",
+    description: "Building modern web applications and e-commerce solutions for clients.",
     achievements: [
-      "Developing responsive web applications using React and Next.js",
-      "Building custom e-commerce solutions on various platforms",
-      "Collaborating with cross-functional teams to deliver high-quality products"
+      "Develop responsive web applications with React and Next.js",
+      "Deliver custom e-commerce solutions across multiple platforms",
+      "Collaborate with cross-functional teams to ship high-quality products"
     ],
     current: true
   },
@@ -63,14 +67,16 @@ export const experience = [
     id: 2,
     role: "Junior Web Developer",
     company: "Tectic Technolabs",
-    period: "February 2024 - March 2025",
+    companyInitials: "TT",
+    logoUrl: "",
+    period: "Feb 2024 – Mar 2025",
     location: "Ahmedabad, Gujarat, India",
-    description: "Worked on multiple client projects focusing on frontend development and e-commerce platforms.",
+    description: "Client-focused frontend development and e-commerce platform work.",
     achievements: [
-      "Developed and maintained responsive web applications using modern JavaScript frameworks",
-      "Customized e-commerce platforms including Shopify and WordPress",
-      "Improved website performance and user experience across multiple projects",
-      "Collaborated with designers and backend developers to implement pixel-perfect designs"
+      "Built and maintained responsive apps with modern JavaScript frameworks",
+      "Customized Shopify, WordPress, and other e-commerce storefronts",
+      "Improved performance and UX across multiple production sites",
+      "Partnered with designers and backend engineers to ship pixel-perfect UI"
     ],
     current: false
   }
@@ -83,6 +89,7 @@ export const projects = [
     description: "A modern web application for enhanced communication and collaboration. Currently working on this project with focus on user experience and performance.",
     techStack: ["React", "Next.js", "Tailwind CSS", "Nest", "MongoDB"],
     liveUrl: "https://app.chatterfox.co/",
+    caseStudyUrl: "",
     githubUrl: "",
     image: "/images/chatterfox_dashboard.png",
     featured: true,
@@ -105,6 +112,7 @@ export const projects = [
     description: "Custom theme development and functionality enhancements for Shopify and WordPress e-commerce stores. Improved user experience and conversion rates.",
     techStack: ["BigCommerce", "Stencil", "JavaScript", "HTML5", "CSS3"],
     liveUrl: "https://crawford-packaging-b2b-sandbox-1.mybigcommerce.com/",
+    caseStudyUrl: "",
     githubUrl: "",
     image: "/images/crawford_packaging.png",
     featured: true,
@@ -116,6 +124,7 @@ export const projects = [
     description: "Used BigCommerce Widget Builder to set up flexible sections that can be updated or customized easily without needing to touch the code every time. Worked on building the Home Page and several CMS pages, making sure they’re easy to use and look great for the end user.Focused on creating a design that’s not just attractive but also built to adapt to future requirements without major rework.",
     techStack: ["BigCommerce", "Stencil", "JavaScript", "HTML5", "CSS3"],
     liveUrl: "https://prostar-industries-sandbox.mybigcommerce.com/",
+    caseStudyUrl: "",
     githubUrl: "",
     image: "/images/prostar_industries.png",
     featured: true,
@@ -127,6 +136,7 @@ export const projects = [
     description: "Designed and developed the Home Page and several CMS Pages, enhancing the website's visual appeal and usability. Implemented dynamic and customizable sections using the BigCommerce Widget Builder, simplifying content management for the client.Ensured the website met client expectations by focusing on functionality, scalability, and ease of maintenance.",
     techStack: ["BigCommerce", "Stencil", "JavaScript", "HTML5", "CSS3"],
     liveUrl: "https://laudpulse.com/",
+    caseStudyUrl: "",
     githubUrl: "",
     image: "/images/laudpulse.png",
     featured: true,
@@ -138,6 +148,7 @@ export const projects = [
     description: "Developed and enhanced the Home Page and CMS Pages, along with creating custom Shopify sections, enabling the client to easily update and manage content across the website. Resolved bugs and addressed QA issues to ensure a smooth and error-free user experience.",
     techStack: ["Shopify", "Liquid", "JavaScript", "HTML5", "CSS3"],
     liveUrl: "https://palominoplanters.com/?_ab=0&_fd=0&_sc=1&preview_theme_id=169754689815",
+    caseStudyUrl: "",
     githubUrl: "",
     image: "/images/palamino_planters.png",
     featured: true,

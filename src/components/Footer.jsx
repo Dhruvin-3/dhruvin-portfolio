@@ -1,15 +1,16 @@
 import React from 'react';
 import { Heart, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo } from '../data/mockData';
+import BrandLogo from './BrandLogo';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { name: 'About', id: 'about' },
+    { name: 'Work', id: 'projects' },
     { name: 'Skills', id: 'skills' },
     { name: 'Experience', id: 'experience' },
-    { name: 'Projects', id: 'projects' },
+    { name: 'About', id: 'about' },
     { name: 'Contact', id: 'contact' }
   ];
 
@@ -21,31 +22,25 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
-          {/* Brand Section */}
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+        <div className="mb-10 grid gap-10 md:grid-cols-3">
           <div>
-            <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-3">
-              {personalInfo.fullName.split(' ')[0]}
-            </h3>
-            <p className="text-neutral-600 dark:text-neutral-400 mb-4">
-              {personalInfo.title}
-            </p>
-            <p className="text-sm text-neutral-500 dark:text-neutral-500">
-              {personalInfo.tagline}
-            </p>
+            <BrandLogo size="lg" />
+            <p className="mt-4 font-display text-lg font-semibold text-foreground">{personalInfo.fullName}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{personalInfo.title}</p>
+            <p className="mt-3 max-w-xs text-sm text-muted-foreground">{personalInfo.tagline}</p>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h4 className="font-semibold text-neutral-900 dark:text-white mb-4">Quick Links</h4>
-            <ul className="space-y-2">
+            <h4 className="font-display text-sm font-bold uppercase tracking-wide text-foreground">Navigate</h4>
+            <ul className="mt-4 space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.id}>
                   <button
+                    type="button"
                     onClick={() => scrollToSection(link.id)}
-                    className="text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                    className="text-sm text-muted-foreground transition-colors hover:text-brand"
                   >
                     {link.name}
                   </button>
@@ -54,24 +49,23 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact & Social */}
           <div>
-            <h4 className="font-semibold text-neutral-900 dark:text-white mb-4">Connect</h4>
-            <div className="space-y-3 mb-4">
+            <h4 className="font-display text-sm font-bold uppercase tracking-wide text-foreground">Connect</h4>
+            <div className="mt-4 space-y-3">
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="flex items-center space-x-2 text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-brand"
               >
                 <Mail size={18} />
-                <span className="text-sm">Email Me</span>
+                {personalInfo.email}
               </a>
             </div>
-            <div className="flex space-x-4">
+            <div className="mt-4 flex gap-3">
               <a
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                className="text-muted-foreground transition-colors hover:text-brand"
                 aria-label="GitHub"
               >
                 <Github size={20} />
@@ -80,7 +74,7 @@ const Footer = () => {
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                className="text-muted-foreground transition-colors hover:text-brand"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={20} />
@@ -89,18 +83,15 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-sm text-neutral-600 dark:text-neutral-400">
-              © {currentYear} All rights reserved.
-            </p>
-            <p className="flex items-center space-x-1 text-sm text-neutral-600 dark:text-neutral-400">
-              <span>Built with</span>
-              <Heart size={16} className="text-red-500" fill="currentColor" />
-              <span>using React & Next.js</span>
-            </p>
-          </div>
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row">
+          <p className="text-sm text-muted-foreground">
+            © {currentYear} {personalInfo.firstName} {personalInfo.lastName}. All rights reserved.
+          </p>
+          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <span>Built with</span>
+            <Heart size={14} className="text-brand" fill="currentColor" aria-hidden />
+            <span>React</span>
+          </p>
         </div>
       </div>
     </footer>

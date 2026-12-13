@@ -4,10 +4,7 @@
 
 body {
     margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -19,6 +16,10 @@ code {
 
 @layer base {
     :root {
+        --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+        --brand: 188 94% 42%;
+        --brand-2: 262 83% 58%;
+        --brand-foreground: 0 0% 100%;
         --background: 0 0% 100%;
         --foreground: 0 0% 3.9%;
         --card: 0 0% 100%;
@@ -46,6 +47,8 @@ code {
         --radius: 0.5rem;
     }
     .dark {
+        --brand: 187 85% 53%;
+        --brand-2: 263 70% 60%;
         --background: 0 0% 3.9%;
         --foreground: 0 0% 98%;
         --card: 0 0% 3.9%;
@@ -79,6 +82,46 @@ code {
     }
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    .font-display {
+        font-family: var(--font-display);
+    }
+
+    .text-gradient-brand {
+        @apply bg-clip-text text-transparent;
+        background-image: linear-gradient(
+            120deg,
+            hsl(var(--brand)) 0%,
+            hsl(var(--brand-2)) 100%
+        );
+    }
+
+    .bg-gradient-brand {
+        background-image: linear-gradient(
+            135deg,
+            hsl(var(--brand)) 0%,
+            hsl(var(--brand-2)) 100%
+        );
+    }
+
+    .border-gradient-brand {
+        border: 1px solid transparent;
+        background:
+            linear-gradient(hsl(var(--background)), hsl(var(--background)))
+                padding-box,
+            linear-gradient(
+                    135deg,
+                    hsl(var(--brand) / 0.5),
+                    hsl(var(--brand-2) / 0.5)
+                )
+                border-box;
+    }
+
+    .noise-overlay {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
     }
 }
 

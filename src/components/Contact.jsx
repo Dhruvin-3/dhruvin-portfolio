@@ -26,7 +26,6 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
     setTimeout(() => {
       toast({
         title: "Message Sent!",
@@ -38,38 +37,34 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-neutral-50 dark:bg-neutral-900">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-neutral-900 dark:text-white mb-4">
-            Get In Touch
+    <section id="contact" className="scroll-mt-20 bg-muted/30 py-24 dark:bg-muted/10">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mb-14 max-w-2xl opacity-0 animate-fade-up" style={{ animationFillMode: 'forwards' }}>
+          <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-brand">Contact</p>
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+            Let&apos;s work together
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-            Have a project in mind or want to collaborate? Feel free to reach out!
+          <p className="mt-4 text-lg text-muted-foreground">
+            Have a project or role in mind? Send a message — I typically reply within a day.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-6">
-              Contact Information
-            </h3>
-            <p className="text-neutral-700 dark:text-neutral-300 mb-8">
-              I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div className="opacity-0 animate-fade-up" style={{ animationDelay: '80ms', animationFillMode: 'forwards' }}>
+            <p className="text-muted-foreground leading-relaxed">
+              I&apos;m always interested in hearing about new projects and opportunities. Whether you have a brief or just want to say hello, I&apos;ll do my best to respond quickly.
             </p>
 
-            <div className="space-y-6">
-              <div className="flex items-start space-x-4">
-                <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-500/10 dark:bg-blue-500/20">
-                  <Mail className="text-blue-500" size={24} />
+            <div className="mt-8 space-y-5">
+              <div className="flex gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                  <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-semibold text-neutral-900 dark:text-white mb-1">Email</p>
+                  <p className="font-semibold text-foreground">Email</p>
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                    className="text-muted-foreground transition-colors hover:text-brand"
                   >
                     {personalInfo.email}
                   </a>
@@ -77,15 +72,15 @@ const Contact = () => {
               </div>
 
               {personalInfo.phone && personalInfo.phone !== '+91 XXXXX XXXXX' && (
-                <div className="flex items-start space-x-4">
-                  <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-500/10 dark:bg-blue-500/20">
-                    <Phone className="text-blue-500" size={24} />
+                <div className="flex gap-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                    <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="font-semibold text-neutral-900 dark:text-white mb-1">Phone</p>
+                    <p className="font-semibold text-foreground">Phone</p>
                     <a
                       href={`tel:${personalInfo.phone}`}
-                      className="text-neutral-600 dark:text-neutral-400 hover:text-blue-500 dark:hover:text-blue-400 transition-colors"
+                      className="text-muted-foreground transition-colors hover:text-brand"
                     >
                       {personalInfo.phone}
                     </a>
@@ -93,48 +88,49 @@ const Contact = () => {
                 </div>
               )}
 
-              <div className="flex items-start space-x-4">
-                <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-blue-500/10 dark:bg-blue-500/20">
-                  <MapPin className="text-blue-500" size={24} />
+              <div className="flex gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
+                  <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-semibold text-neutral-900 dark:text-white mb-1">Location</p>
-                  <p className="text-neutral-600 dark:text-neutral-400">{personalInfo.location}</p>
+                  <p className="font-semibold text-foreground">Location</p>
+                  <p className="text-muted-foreground">{personalInfo.location}</p>
                 </div>
               </div>
             </div>
 
-            {/* Social Links */}
-            <div className="mt-8">
-              <p className="font-semibold text-neutral-900 dark:text-white mb-4">Follow Me</p>
-              <div className="flex space-x-4">
+            <div className="mt-10">
+              <p className="mb-3 font-semibold text-foreground">Social</p>
+              <div className="flex gap-3">
                 <a
                   href={personalInfo.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center w-12 h-12 rounded-lg bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-500 transition-all duration-300"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-all hover:border-brand hover:text-brand"
                   aria-label="GitHub"
                 >
-                  <Github size={24} />
+                  <Github size={22} />
                 </a>
                 <a
                   href={personalInfo.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center w-12 h-12 rounded-lg bg-neutral-200 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-blue-500 hover:text-white dark:hover:bg-blue-500 transition-all duration-300"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-all hover:border-brand hover:text-brand"
                   aria-label="LinkedIn"
                 >
-                  <Linkedin size={24} />
+                  <Linkedin size={22} />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="bg-white dark:bg-neutral-950 rounded-xl p-8 border border-neutral-200 dark:border-neutral-800">
-            <form onSubmit={handleSubmit} className="space-y-6">
+          <div
+            className="rounded-2xl border border-border bg-card p-8 shadow-card dark:bg-card/60 opacity-0 animate-fade-up"
+            style={{ animationDelay: '120ms', animationFillMode: 'forwards' }}
+          >
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-neutral-900 dark:text-white mb-2">
+                <label htmlFor="name" className="mb-2 block text-sm font-medium text-foreground">
                   Name *
                 </label>
                 <Input
@@ -144,13 +140,13 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full bg-neutral-50 dark:bg-neutral-900 border-neutral-300 dark:border-neutral-700 focus:border-blue-500 dark:focus:border-blue-400"
+                  className="w-full border-border bg-background focus-visible:ring-brand"
                   placeholder="Your name"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-neutral-900 dark:text-white mb-2">
+                <label htmlFor="email" className="mb-2 block text-sm font-medium text-foreground">
                   Email *
                 </label>
                 <Input
@@ -160,13 +156,13 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full bg-neutral-50 dark:bg-neutral-900 border-neutral-300 dark:border-neutral-700 focus:border-blue-500 dark:focus:border-blue-400"
-                  placeholder="your.email@example.com"
+                  className="w-full border-border bg-background focus-visible:ring-brand"
+                  placeholder="you@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-neutral-900 dark:text-white mb-2">
+                <label htmlFor="subject" className="mb-2 block text-sm font-medium text-foreground">
                   Subject *
                 </label>
                 <Input
@@ -176,13 +172,13 @@ const Contact = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full bg-neutral-50 dark:bg-neutral-900 border-neutral-300 dark:border-neutral-700 focus:border-blue-500 dark:focus:border-blue-400"
+                  className="w-full border-border bg-background focus-visible:ring-brand"
                   placeholder="What's this about?"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-neutral-900 dark:text-white mb-2">
+                <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">
                   Message *
                 </label>
                 <Textarea
@@ -192,7 +188,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="w-full bg-neutral-50 dark:bg-neutral-900 border-neutral-300 dark:border-neutral-700 focus:border-blue-500 dark:focus:border-blue-400"
+                  className="w-full border-border bg-background focus-visible:ring-brand"
                   placeholder="Your message..."
                 />
               </div>
@@ -200,14 +196,14 @@ const Contact = () => {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-6 text-base font-medium rounded-lg transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
+                className="w-full !bg-gradient-brand border-0 py-6 text-base font-semibold !text-white shadow-brand transition-all hover:scale-[1.01] hover:!opacity-95 hover:shadow-brand-lg"
               >
                 {isSubmitting ? (
                   'Sending...'
                 ) : (
                   <>
                     <Send className="mr-2" size={20} />
-                    Send Message
+                    Send message
                   </>
                 )}
               </Button>

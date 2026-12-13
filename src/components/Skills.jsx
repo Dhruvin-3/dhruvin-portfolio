@@ -11,35 +11,36 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="py-20 bg-white dark:bg-neutral-950">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-neutral-900 dark:text-white mb-4">
-            Skills & Technologies
+    <section id="skills" className="scroll-mt-20 bg-background py-24">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mb-14 max-w-2xl opacity-0 animate-fade-up" style={{ animationFillMode: 'forwards' }}>
+          <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-brand">Toolkit</p>
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+            Skills & technologies
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-            A comprehensive toolkit for building modern web applications
+          <p className="mt-4 text-lg text-muted-foreground">
+            The stack I use to design, build, and ship web experiences end to end.
           </p>
         </div>
 
-        {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {skillCategories.map((category, categoryIndex) => (
-            <div key={categoryIndex}>
-              <h3 className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">
-                {category.title}
-              </h3>
-              <div className="space-y-4">
-                {category.skills.map((skill, skillIndex) => {
+            <div
+              key={category.title}
+              className="opacity-0 animate-fade-up"
+              style={{ animationDelay: `${categoryIndex * 80}ms`, animationFillMode: 'forwards' }}
+            >
+              <h3 className="mb-5 font-display text-lg font-bold text-foreground">{category.title}</h3>
+              <div className="space-y-3">
+                {category.skills.map((skill) => {
                   const IconComponent = LucideIcons[skill.icon] || LucideIcons.Code2;
                   return (
                     <div
-                      key={skillIndex}
-                      className="flex items-center space-x-3 p-4 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-300 hover:scale-105"
+                      key={skill.name}
+                      className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lg dark:bg-card/60"
                     >
-                      <IconComponent size={24} className="text-neutral-700 dark:text-neutral-300" />
-                      <span className="font-medium text-neutral-900 dark:text-white">{skill.name}</span>
+                      <IconComponent size={22} className="shrink-0 text-brand" />
+                      <span className="font-medium text-foreground">{skill.name}</span>
                     </div>
                   );
                 })}

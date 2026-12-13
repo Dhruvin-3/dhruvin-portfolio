@@ -1,88 +1,87 @@
 import React from 'react';
-import { Calendar, MapPin, Briefcase } from 'lucide-react';
+import { Building2 } from 'lucide-react';
 import { experience } from '../data/mockData';
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-20 bg-neutral-50 dark:bg-neutral-900">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-neutral-900 dark:text-white mb-4">
-            Work Experience
+    <section id="experience" className="scroll-mt-20 bg-background py-24">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="mb-14 max-w-2xl opacity-0 animate-fade-up" style={{ animationFillMode: 'forwards' }}>
+          <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-brand">Career</p>
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+            Experience
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-            My professional journey in web development
+          <p className="mt-4 text-lg text-muted-foreground">
+            Roles where I shipped production frontend and e-commerce experiences.
           </p>
         </div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-neutral-200 dark:bg-neutral-800 hidden md:block"></div>
-
-          {/* Experience Items */}
-          <div className="space-y-12">
-            {experience.map((exp, index) => (
-              <div key={exp.id} className="relative">
-                {/* Timeline Dot */}
-                <div className="absolute left-8 -translate-x-1/2 w-4 h-4 rounded-full bg-blue-500 border-4 border-white dark:border-neutral-900 hidden md:block"></div>
-
-                {/* Content Card */}
-                <div className="md:ml-20">
-                  <div className="bg-white dark:bg-neutral-950 rounded-xl p-8 border border-neutral-200 dark:border-neutral-800 hover:border-blue-500/50 dark:hover:border-blue-400/50 transition-all duration-300 hover:shadow-lg">
-                    {/* Header */}
-                    <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
-                      <div>
-                        <h3 className="text-2xl font-bold text-neutral-900 dark:text-white mb-2">
-                          {exp.role}
-                        </h3>
-                        <div className="flex items-center space-x-2 text-blue-500 dark:text-blue-400 font-semibold mb-2">
-                          <Briefcase size={18} />
-                          <span>{exp.company}</span>
-                        </div>
-                      </div>
-                      {exp.current && (
-                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-600 dark:text-green-400 text-sm font-medium w-fit">
-                          Current
-                        </span>
-                      )}
+        <div className="space-y-6">
+          {experience.map((exp, index) => (
+            <article
+              key={exp.id}
+              className="overflow-hidden rounded-2xl border border-border bg-card opacity-0 shadow-card transition-shadow duration-300 animate-fade-up hover:shadow-lg dark:bg-card/60 dark:shadow-card-dark"
+              style={{
+                animationDelay: `${index * 90}ms`,
+                animationFillMode: 'forwards',
+              }}
+            >
+              <div className="flex flex-col gap-6 p-6 sm:flex-row sm:gap-8 sm:p-8">
+                {/* Logo */}
+                <div className="flex shrink-0 justify-center sm:justify-start">
+                  {exp.logoUrl ? (
+                    <img
+                      src={exp.logoUrl}
+                      alt=""
+                      className="h-16 w-16 rounded-xl border border-border bg-background object-contain p-2"
+                    />
+                  ) : (
+                    <div
+                      className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-brand font-display text-lg font-bold text-white shadow-brand ring-2 ring-brand/20"
+                      aria-hidden
+                    >
+                      {exp.companyInitials || exp.company.slice(0, 2).toUpperCase()}
                     </div>
+                  )}
+                </div>
 
-                    {/* Meta Info */}
-                    <div className="flex flex-wrap gap-4 mb-4 text-sm text-neutral-600 dark:text-neutral-400">
-                      <div className="flex items-center space-x-2">
-                        <Calendar size={16} />
-                        <span>{exp.period}</span>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <MapPin size={16} />
-                        <span>{exp.location}</span>
-                      </div>
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-neutral-700 dark:text-neutral-300 mb-4">
-                      {exp.description}
-                    </p>
-
-                    {/* Achievements */}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
-                      <h4 className="font-semibold text-neutral-900 dark:text-white mb-3">Key Achievements:</h4>
-                      <ul className="space-y-2">
-                        {exp.achievements.map((achievement, idx) => (
-                          <li key={idx} className="flex items-start space-x-2 text-neutral-700 dark:text-neutral-300 align-center">
-                            <span className="text-blue-500">•</span>
-                            <span>{achievement}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <h3 className="font-display text-xl font-bold text-foreground sm:text-2xl">{exp.role}</h3>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+                          <Building2 className="h-4 w-4 text-brand" aria-hidden />
+                          {exp.company}
+                        </span>
+                        <span className="hidden sm:inline" aria-hidden>
+                          ·
+                        </span>
+                        <span className="text-sm">{exp.period}</span>
+                      </div>
+                      <p className="mt-1 text-sm text-muted-foreground">{exp.location}</p>
                     </div>
+                    {exp.current && (
+                      <span className="w-fit rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                        Current
+                      </span>
+                    )}
                   </div>
+
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{exp.description}</p>
+
+                  <ul className="mt-5 space-y-2.5 border-t border-border pt-5">
+                    {exp.achievements.map((item, idx) => (
+                      <li key={idx} className="flex gap-3 text-sm leading-relaxed text-foreground">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
