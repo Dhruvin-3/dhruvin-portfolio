@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Command, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
@@ -29,6 +29,19 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
     () => true,
     () => false
   );
+  const isAppleDevice = React.useSyncExternalStore(
+    () => () => {},
+    () =>
+      typeof navigator !== "undefined" &&
+      /(Mac|iPhone|iPod|iPad)/i.test(
+        (navigator as Navigator & { userAgentData?: { platform?: string } })
+          .userAgentData?.platform ||
+          navigator.platform ||
+          navigator.userAgent
+      ),
+    () => false
+  );
+  const shortcutLabel = isAppleDevice ? "⌘K" : "Ctrl+K";
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const [activeId, setActiveId] = React.useState<string>("");
@@ -70,7 +83,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
           : "bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight"
@@ -117,10 +130,10 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             className="hidden sm:inline-flex h-8 gap-2 rounded-lg px-2.5 text-xs text-muted-foreground"
             aria-label="Open command palette"
           >
-            <Command className="h-3.5 w-3.5" />
+            <Search className="h-3.5 w-3.5" />
             <span>Search</span>
             <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px]">
-              ⌘K
+              {shortcutLabel}
             </kbd>
           </Button>
 
@@ -179,7 +192,7 @@ export function Navbar({ onOpenCommand }: NavbarProps) {
             >
               <span>Quick Search</span>
               <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px]">
-                ⌘K
+                {shortcutLabel}
               </kbd>
             </button>
           </div>

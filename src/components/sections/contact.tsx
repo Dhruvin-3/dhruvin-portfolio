@@ -92,7 +92,7 @@ export function Contact() {
       id="contact"
       className="border-t border-border/60 bg-muted/30 py-20 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-12 max-w-2xl">
             <Badge variant="outline" className="mb-3 font-mono">

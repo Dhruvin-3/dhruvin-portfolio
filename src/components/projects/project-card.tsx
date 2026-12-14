@@ -21,34 +21,33 @@ export function ProjectCard({ project, onQuickView }: ProjectCardProps) {
 
   return (
     <Card className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-primary/45 hover:shadow-xl">
-      <div className="relative">
-        <ProjectThumbnail project={project} />
-        <div className="absolute left-3 top-3 flex items-center gap-1.5">
-          <Badge
-            variant={project.status === "Completed" ? "success" : "info"}
-            className="backdrop-blur-md"
-          >
-            {project.status}
-          </Badge>
-        </div>
-        {project.year && (
-          <div className="absolute right-3 top-3">
-            <Badge
-              variant="secondary"
-              className="bg-background/80 font-mono text-[11px] backdrop-blur-md"
-            >
-              {project.year}
-            </Badge>
-          </div>
-        )}
-      </div>
+      <ProjectThumbnail project={project} variant="card" />
 
       <CardContent className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="mb-2">
+        <div className="mb-2.5 flex items-center justify-between gap-2">
           <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-primary">
             {project.category}
           </p>
-          <h3 className="mt-1 text-lg font-bold text-foreground transition-colors group-hover:text-primary">
+          <div className="flex items-center gap-1.5">
+            <Badge
+              variant={project.status === "Completed" ? "success" : "info"}
+              className="px-2 py-0.5 text-[11px]"
+            >
+              {project.status}
+            </Badge>
+            {project.year && (
+              <Badge
+                variant="outline"
+                className="px-2 py-0.5 font-mono text-[11px]"
+              >
+                {project.year}
+              </Badge>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-bold text-foreground transition-colors group-hover:text-primary">
             <Link href={`/projects/${project.slug}`}>{project.title}</Link>
           </h3>
           {project.subtitle && (
@@ -58,7 +57,7 @@ export function ProjectCard({ project, onQuickView }: ProjectCardProps) {
           )}
         </div>
 
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-muted-foreground">
           {project.summary}
         </p>
 

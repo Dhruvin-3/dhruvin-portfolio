@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 interface ProjectThumbnailProps {
   project: Project;
+  variant?: "card" | "detail";
   className?: string;
   sizes?: string;
   priority?: boolean;
@@ -13,6 +14,7 @@ interface ProjectThumbnailProps {
 
 export function ProjectThumbnail({
   project,
+  variant = "card",
   className,
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
   priority = false,
@@ -41,19 +43,25 @@ export function ProjectThumbnail({
   return (
     <div
       className={cn(
-        "relative aspect-video w-full overflow-hidden bg-muted",
+        "relative w-full overflow-hidden border-b border-border/60 bg-zinc-950/90",
+        variant === "card" ? "aspect-[16/9] p-1.5" : "aspect-[16/8.5] p-2",
         className
       )}
     >
-      <Image
-        src={project.image}
-        alt={`${project.title} preview`}
-        fill
-        sizes={sizes}
-        priority={priority}
-        unoptimized={isSvg}
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
-      />
+      <div className="relative h-full w-full overflow-hidden rounded-lg">
+        <Image
+          src={project.image}
+          alt={`${project.title} preview`}
+          fill
+          sizes={sizes}
+          priority={priority}
+          unoptimized={isSvg}
+          className={cn(
+            "object-contain object-center transition-transform duration-500",
+            variant === "card" && "group-hover:scale-[1.02]"
+          )}
+        />
+      </div>
     </div>
   );
 }

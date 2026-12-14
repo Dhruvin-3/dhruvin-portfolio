@@ -56,7 +56,7 @@ export interface CertificationItem {
   id: string;
   title: string;
   issuer: string;
-  year: string;
+  year?: string;
   credentialUrl?: string;
 }
 

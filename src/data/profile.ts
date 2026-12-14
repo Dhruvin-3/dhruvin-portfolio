@@ -8,7 +8,7 @@ export const profile: ProfileInfo = {
   tagline:
     "Engineering scalable ERP systems, multi-tenant SaaS portals, AI playgrounds, and high-converting e-commerce storefronts.",
   summary:
-    "Full Stack Developer with 2.5+ years of experience in React.js, Next.js, Node.js, NestJS, and TypeScript. Builds ERP and e-commerce applications, including Shopify apps and storefronts, REST APIs, and third-party integrations. Works with PostgreSQL, MySQL, and MongoDB to deliver reusable, maintainable web solutions.",
+    "Full Stack Web Developer with nearly 3 years of experience building web applications using React.js, Next.js, Node.js, NestJS and TypeScript. Experienced in developing enterprise ERP systems, multi-tenant SaaS platforms, REST APIs, database-driven applications and third-party integrations. Skilled in building reusable frontend components and implementing backend functionality using PostgreSQL, MySQL and MongoDB.",
   email: "dhruvinmehta003@gmail.com",
   phone: "+91 81419 43231",
   location: "Rajkot, Gujarat, India",

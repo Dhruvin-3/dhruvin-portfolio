@@ -78,15 +78,18 @@ export const education: EducationItem[] = [
 
 export const certifications: CertificationItem[] = [
   {
-    id: "intellify-hackathon",
-    title: "Intellify Hackathon 2023",
-    issuer: "Marwadi University",
-    year: "2023",
+    id: "ibm-react",
+    title: "Developing Frontend Apps with React",
+    issuer: "IBM",
   },
   {
-    id: "brainstorm-quiz",
-    title: "Brainstorm IT Quiz",
-    issuer: "FoCA Department, Marwadi University",
-    year: "2023",
+    id: "ec-council-mean",
+    title: "Secure Full Stack MEAN Developer",
+    issuer: "EC-Council",
+  },
+  {
+    id: "aws-cloud-essentials",
+    title: "AWS Cloud Technical Essentials",
+    issuer: "AWS",
   },
 ];
