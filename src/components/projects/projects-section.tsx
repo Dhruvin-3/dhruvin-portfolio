@@ -74,7 +74,7 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
@@ -230,7 +230,7 @@ export function ProjectsSection() {
         }}
       >
         {selectedProject && (
-          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
             <DialogHeader>
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <Badge
@@ -259,8 +259,9 @@ export function ProjectsSection() {
 
             <ProjectThumbnail
               project={selectedProject}
+              variant="detail"
               className="rounded-xl border border-border"
-              sizes="(max-width: 768px) 100vw, 640px"
+              sizes="(max-width: 768px) 100vw, 768px"
             />
 
             <div className="space-y-4">

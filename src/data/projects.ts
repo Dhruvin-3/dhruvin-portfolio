@@ -131,7 +131,7 @@ export const projectsData: Project[] = [
       "BullMQ",
     ],
     image: "/images/educloud_systems.svg",
-    liveUrl: "",
+    liveUrl: "https://educloud-school-web.vercel.app",
     githubUrl: "",
   },
   {
@@ -161,8 +161,8 @@ export const projectsData: Project[] = [
       "Gemini API",
       "CodeMirror",
     ],
-    image: "/images/component_builder.svg",
-    liveUrl: "",
+    image: "/images/component_builder.png",
+    liveUrl: "https://component-builder-app.netlify.app",
     githubUrl: "",
   },
   {
@@ -184,7 +184,7 @@ export const projectsData: Project[] = [
     ],
     techStack: ["React.js", "Next.js", "Shopify", "Tailwind CSS"],
     image: "/images/design_radiator.svg",
-    liveUrl: "",
+    liveUrl: "https://www.design-radiator.eu",
     githubUrl: "",
   },
   {

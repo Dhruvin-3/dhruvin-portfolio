@@ -60,7 +60,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <div className="pt-28 pb-20 sm:pt-32">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/#projects"
           className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
@@ -129,8 +129,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         <div className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
           <ProjectThumbnail
             project={project}
+            variant="detail"
             priority
-            sizes="(max-width: 1024px) 100vw, 896px"
+            sizes="(max-width: 1024px) 100vw, 1024px"
           />
         </div>
 
