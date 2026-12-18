@@ -163,7 +163,7 @@ export const projectsData: Project[] = [
     ],
     image: "/images/component_builder.png",
     liveUrl: "https://component-builder-app.netlify.app",
-    githubUrl: "",
+    githubUrl: "https://github.com/Dhruvin-3/component-builder",
   },
   {
     slug: "design-radiator",
