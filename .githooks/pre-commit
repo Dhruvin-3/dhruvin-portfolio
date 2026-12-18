@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+set -e
+
+# Ensure Node/npm are discoverable if launched from GUI Git clients on Windows
+if ! command -v npm >/dev/null 2>&1; then
+  if [ -d "$LOCALAPPDATA/nvm/v22.22.0" ]; then
+    PATH="$LOCALAPPDATA/nvm/v22.22.0:$PATH"
+  elif [ -d "/c/nvm4w/nodejs" ]; then
+    PATH="/c/nvm4w/nodejs:$PATH"
+  fi
+fi
+
+STAGED_CODE=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|tsx|js|jsx|mjs)$|^tsconfig\.json$|^package\.json$' || true)
+
+if [ -z "$STAGED_CODE" ]; then
+  exit 0
+fi
+
+echo "Running pre-commit lint & typecheck..."
+npm run lint
+npm run typecheck
