@@ -230,8 +230,8 @@ export function ProjectsSection() {
         }}
       >
         {selectedProject && (
-          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-3xl">
-            <DialogHeader>
+          <DialogContent className="flex max-h-[90vh] flex-col gap-0 overflow-hidden p-0 sm:max-w-3xl">
+            <DialogHeader className="shrink-0 border-b border-border/60 px-6 pb-4 pr-12 pt-6">
               <div className="mb-2 flex flex-wrap items-center gap-2">
                 <Badge
                   variant={
@@ -257,92 +257,96 @@ export function ProjectsSection() {
               )}
             </DialogHeader>
 
-            <ProjectThumbnail
-              project={selectedProject}
-              variant="detail"
-              className="rounded-xl border border-border"
-              sizes="(max-width: 768px) 100vw, 768px"
-            />
+            <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+              <div className="space-y-5">
+                <div className="overflow-hidden rounded-xl border border-border bg-zinc-950">
+                  <ProjectThumbnail
+                    project={selectedProject}
+                    variant="detail"
+                    className="border-b-0"
+                    sizes="(max-width: 768px) 100vw, 768px"
+                  />
+                </div>
 
-            <div className="space-y-4">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                {selectedProject.description}
-              </p>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {selectedProject.description}
+                </p>
 
-              {selectedProject.highlights.length > 0 && (
+                {selectedProject.highlights.length > 0 && (
+                  <div>
+                    <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-foreground">
+                      Key Highlights
+                    </h4>
+                    <ul className="space-y-2">
+                      {selectedProject.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-sm text-foreground/90"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
                 <div>
                   <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-foreground">
-                    Key Highlights
+                    Technologies Used
                   </h4>
-                  <ul className="space-y-2">
-                    {selectedProject.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-sm text-foreground/90"
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedProject.techStack.map((tech) => (
+                      <Badge
+                        key={tech}
+                        variant="secondary"
+                        className="rounded-md font-mono text-xs"
                       >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                        <span>{item}</span>
-                      </li>
+                        {tech}
+                      </Badge>
                     ))}
-                  </ul>
+                  </div>
                 </div>
-              )}
+              </div>
+            </div>
 
-              <div>
-                <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-foreground">
-                  Technologies Used
-                </h4>
-                <div className="flex flex-wrap gap-1.5">
-                  {selectedProject.techStack.map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="secondary"
-                      className="rounded-md font-mono text-xs"
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-6 py-4">
+              <div className="flex flex-wrap gap-2">
+                {selectedProject.liveUrl && (
+                  <Button asChild size="sm">
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
+                      <ExternalLink className="h-4 w-4" />
+                      Live Demo
+                    </a>
+                  </Button>
+                )}
+                {selectedProject.githubUrl && (
+                  <Button asChild variant="outline" size="sm">
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Github className="h-4 w-4" />
+                      View Source
+                    </a>
+                  </Button>
+                )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
-                <div className="flex flex-wrap gap-2">
-                  {selectedProject.liveUrl && (
-                    <Button asChild size="sm">
-                      <a
-                        href={selectedProject.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                        Live Demo
-                      </a>
-                    </Button>
-                  )}
-                  {selectedProject.githubUrl && (
-                    <Button asChild variant="outline" size="sm">
-                      <a
-                        href={selectedProject.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Github className="h-4 w-4" />
-                        View Source
-                      </a>
-                    </Button>
-                  )}
-                </div>
-
-                <Button asChild variant="ghost" size="sm">
-                  <Link
-                    href={`/projects/${selectedProject.slug}`}
-                    onClick={() => setSelectedProject(null)}
-                  >
-                    Open Full Page
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-              </div>
+              <Button asChild variant="ghost" size="sm">
+                <Link
+                  href={`/projects/${selectedProject.slug}`}
+                  onClick={() => setSelectedProject(null)}
+                >
+                  Open Full Page
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+              </Button>
             </div>
           </DialogContent>
         )}

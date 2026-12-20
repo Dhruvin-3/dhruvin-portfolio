@@ -43,7 +43,7 @@ export function ProjectThumbnail({
   return (
     <div
       className={cn(
-        "relative w-full overflow-hidden border-b border-border/60 bg-zinc-950/90",
+        "relative w-full overflow-hidden border-b border-border/60 bg-zinc-950",
         variant === "card" ? "aspect-[16/9] p-1.5" : "aspect-[16/8.5] p-2",
         className
       )}
