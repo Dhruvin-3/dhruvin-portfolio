@@ -39,8 +39,8 @@ export const PROJECT_CATEGORIES: readonly ("All" | ProjectCategory)[] = [
  */
 export const projectsData: Project[] = [
   {
-    slug: "evolution-erp",
-    title: "Evolution ERP",
+    slug: "enterprise-erp-platform",
+    title: "Enterprise ERP Platform",
     subtitle: "Enterprise Resource Planning Application",
     category: "Full Stack & ERP",
     status: "In Progress",
@@ -48,7 +48,7 @@ export const projectsData: Project[] = [
     year: "2026",
     role: "Full Stack Web Developer",
     summary:
-      "Enterprise ERP platform spanning Sales, CRM, Procurement, Service, Support, Inventory, Warehouse, Accounting, and Settings.",
+    "Multi-module ERP spanning Sales, CRM, Procurement, Service, Support, Inventory, Warehouse, Accounting, and Settings.",
     description:
       "Contributed to a comprehensive enterprise ERP platform covering end-to-end business operations across Sales, CRM, Procurement, Service, Support, Inventory, Warehouse, Accounting, and system settings. Designed reusable business workflow interfaces including complex forms, filterable data tables, validation pipelines, and multi-step approval workflows.",
     highlights: [
@@ -66,7 +66,7 @@ export const projectsData: Project[] = [
       "PostgreSQL",
       "REST APIs",
     ],
-    image: "/images/evolution_erp.svg",
+    image: "/images/enterprise_erp.svg",
     liveUrl: "",
     githubUrl: "",
   },
