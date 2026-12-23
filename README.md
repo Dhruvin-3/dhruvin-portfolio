@@ -9,7 +9,7 @@ Personal portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tai
 - **Modern Responsive UI**: Dark/light theme support via `next-themes`, subtle architectural grid backdrop, and motion-safe reveal animations.
 - **Command Palette (`⌘K` / `Ctrl+K`)**: Instant navigation across sections, project search, email copy, resume download, and theme switching.
 - **About, Education & Certifications**: Professional summary, MCA & BCA academic records, hackathon/quiz recognitions, and direct LinkedIn certifications link.
-- **Interactive Skills Matrix**: Filterable across Languages, Frontend, Backend & APIs, Databases, E-Commerce Platforms, Automation & Plugins, Cloud & DevOps, and Testing.
+- **Interactive Skills Matrix**: Filterable across Languages, Frontend, Backend & APIs, Databases, E-Commerce Platforms, Automation & Plugins, Cloud & DevOps, and Testing. 
 - **Extensible Projects Showcase**: Filter by category, status, or tech stack, open quick-view modals, or navigate to statically generated `/projects/[slug]` case-study pages.
 - **Validated Contact Form**: Powered by `/api/contact` with Zod validation, honeypot spam protection, Resend email delivery, and `mailto:` fallback when `RESEND_API_KEY` is unset.
 - **Quality & CI**: ESLint (`eslint-config-next`), TypeScript (`tsc --noEmit`), optional Git pre-commit hook (`.githooks/pre-commit`), and GitHub Actions CI (`.github/workflows/ci.yml`).
